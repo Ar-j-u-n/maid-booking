@@ -1,0 +1,19 @@
+# PostgreSQL storage. Defaults match a local database:
+#   create role maid login password 'maid'; create database maidbooking owner maid;
+# Override with DB_URL, DB_USER and DB_PASSWORD.
+storage:
+  kind: postgres
+
+spring:
+  autoconfigure:
+    exclude: ''
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/maidbooking}
+    username: ${DB_USER:maid}
+    password: ${DB_PASSWORD:maid}
+  flyway:
+    locations: classpath:db/migration
+
+auth:
+  # With a real database, every booking, job, /me and /admin request needs a signed-in account.
+  enforce: true

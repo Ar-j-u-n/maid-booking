@@ -1,0 +1,25 @@
+# Developer machine and demo only: java -jar target/maid-booking-0.1.0.jar --spring.profiles.active=dev
+# Each setting here is unsafe on a real server, and AuthConfig refuses to start with it outside this profile.
+auth:
+  # Every sign-in code is this one, for every number (the apps' demo hint says so).
+  fixed-code: "123456"
+  # The demo admin's number.
+  admin-mobiles: ${ADMIN_MOBILES:9000000099}
+  # A well-known secret: anyone could forge a session with it.
+  token-secret: ${AUTH_TOKEN_SECRET:dev-only-secret-change-me-in-production-0123456789}
+  # Sign-in stays enforced in dev too. Only some older tests turn it off, to call the API without a token.
+  enforce: true
+
+# Emulators and simulators report made-up places (and say so), so a laptop accepts every location as it comes.
+visit-integrity:
+  mocked-location:
+    on-the-way: "off"
+    arrived: "off"
+    location: "off"
+  far-arrival: "off"
+
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true

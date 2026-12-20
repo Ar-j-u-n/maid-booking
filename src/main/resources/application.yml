@@ -1,0 +1,258 @@
+server:
+  port: 8080
+
+# Where data lives: memory (default; lost on restart) or postgres. Run with --spring.profiles.active=postgres
+# to use PostgreSQL (see application-postgres.yml).
+storage:
+  kind: memory
+
+spring:
+  autoconfigure:
+    # No database connection unless the postgres profile is on.
+    exclude: org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
+
+booking:
+  # An unpaid one-off booking holds its slot this long; then the slot is free again and the booking is EXPIRED.
+  hold-minutes: 10
+  # Customer-app visit slots must start at least this far ahead. "Today" for day searches is read in market-zone.
+  min-lead-minutes: 30
+  market-zone: Asia/Kolkata
+  recurring:
+    # Recurring bookings are materialized into concrete occurrences up to this many days ahead.
+    horizon-days: 90
+
+# Nine Bengaluru professionals (the Maid on Demand app's catalogue) are added at startup. false = start empty.
+demo-data:
+  seed: true
+
+# The server-driven customer app's cart: the most services and minutes in one visit.
+cart:
+  max-items: 8
+  max-minutes: 240
+
+# The map under the "Use current location" pin (sent to the app in GET /api/v1/app/bootstrap). OpenStreetMap's tile
+# servers ask every app to say who it is (user-agent) and to credit them (attribution).
+app:
+  map:
+    tile-url: "https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+    attribution: "© OpenStreetMap contributors"
+    user-agent: "MaidOnDemandDemo/1.0 (demo app)"
+    min-zoom: 5
+    max-zoom: 19
+    default-zoom: 17
+    fallback-lat: 12.9716
+    fallback-lng: 77.5946
+
+# The apps' releases, for GET /api/v1/app/version: per app (customer, partner) and platform (android, ios), the newest
+# build and the lowest build still supported. An app below minimum-build must update before it can be used (HARD);
+# below latest-build it is offered the update (SOFT). Builds are the stores' numbers (versionCode, CFBundleVersion).
+# Raise these when a release is out; no new server needed. minimum-build above latest-build stops the server.
+# store-url: where "Update" goes (Android opens the Play Store app for its own package first).
+app-versions:
+  customer:
+    android: { latest-version: "1.0", latest-build: 1, minimum-build: 1 }
+    ios: { latest-version: "1.0", latest-build: 1, minimum-build: 1 }
+  partner:
+    android: { latest-version: "1.0", latest-build: 1, minimum-build: 1 }
+    ios: { latest-version: "1.0", latest-build: 1, minimum-build: 1 }
+
+# How often to look for paid bookings whose professional hasn't answered within the rules' time to accept, and hand
+# them on to someone else. 0 = never.
+dispatch:
+  sweep-seconds: 60
+
+# Reports about visits (see SupportPolicy): how long after a visit a problem can be reported, the damage cover per
+# booking (not on coupon bookings), how many instant refunds a customer gets in a window before the next one waits for
+# the support team, when a refund to a card or UPI arrives, and the most Money credits for one report.
+support:
+  report-hours: 24
+  damage-cover-rupees: 6000
+  instant-refunds: 2
+  instant-refund-days: 90
+  refund-days: 7
+  max-credits-rupees: 10000
+
+# Changing a booking after it is made (see BookingChangeRules). Not yet in the versioned rule set.
+booking-changes:
+  # A visit can be moved until this long before it starts, at most this many times.
+  reschedule-notice-minutes: 120
+  max-reschedules: 2
+  # The professional can say "On my way" from this long before the start.
+  on-the-way-from-minutes: 180
+  # More time during a visit: the lengths on offer, the price of each half hour before GST, how long the professional
+  # has to answer (then it's refunded) and the most one visit can gain.
+  extension-minutes: [30, 60]
+  extension-price-per-half-hour: 99
+  extension-answer-minutes: 10
+  max-extra-minutes: 120
+  # After a visit we couldn't serve: days to choose (then it's refunded), and the bonus for taking Money instead.
+  choice-days: 3
+  credit-bonus-percent: 10
+  # How often unanswered requests and unchosen recoveries are settled. 0 = never.
+  sweep-seconds: 60
+
+# Following a professional to the door (VisitTracking). Their app sends a point only between "On my way" and
+# "I've arrived"; only the latest is kept and only the booking's customer sees it.
+tracking:
+  # A point older than this isn't shown: the map says the location isn't live.
+  fresh-seconds: 180
+  # The speed assumed through the city for "About 12 min away" (straight-line distance, so a guide).
+  city-kmh: 18
+  # An accepted visit starting within this long shows on the customer's Home.
+  soon-minutes: 120
+  # How often an open map asks again (no live event per point: it would push a notification each time).
+  refresh-seconds: 10
+  # How often stale points are forgotten. 0 = never.
+  sweep-seconds: 30
+
+# Photos the professional takes at a visit (VisitPhotoService): "before" at the door after "I've arrived" and before the
+# start code, "after" while the visit is under way and before "Finish visit". The server re-encodes each one (dropping
+# the phone's metadata) and stamps it with the time, place and phone. Only the booking's customer, its professional and
+# admins see them, through links that work for link-minutes to twice that.
+visit-photos:
+  # The largest upload, and the most photos of each kind one visit keeps.
+  max-size: 2MB
+  max-per-kind: 4
+  # Photos needed to start a visit with the code (before) and to finish it (after). 0 = none.
+  min-before: 1
+  min-after: 1
+  # A picture longer than this (pixels, longest side) is shrunk before it is kept; the apps send 1600.
+  max-side: 2560
+  link-minutes: 10
+  # Photos are deleted this many days after they were taken, checked every sweep-minutes (0 = never).
+  keep-days: 90
+  sweep-minutes: 60
+
+# Whether the professional's location can be believed (LocationIntegrity). Each is off, record (let it through and
+# write it to the audit log) or block (refuse it). mocked-location: the phone says the fix is fake (a fake-location
+# app, an emulator or simulator), per action. far-arrival: "I've arrived" further than arrive-within-meters (plus the
+# fix's own accuracy, up to that again) from the address's map point. The dev profile turns both off.
+visit-integrity:
+  mocked-location:
+    on-the-way: "record"
+    arrived: "block"
+    location: "record"
+  far-arrival: "block"
+  arrive-within-meters: 500
+
+cancellation:
+  full-refund-notice-hours: 24
+  partial-refund-notice-hours: 2
+  partial-refund-percent: 50
+
+auth:
+  # Secure by default. The dev profile (application-dev.yml) turns on the demo conveniences; the server refuses
+  # to start with any of them outside that profile (AuthConfig).
+  # true: bookings, jobs, /me and /admin need a signed-in account (Authorization: Bearer <token>).
+  enforce: true
+  # Empty: a random code is sent (written to the log, as there is no SMS provider yet).
+  fixed-code: ""
+  code-valid-minutes: 5
+  resend-after-seconds: 30
+  max-codes-per-hour: 5
+  # A session lasts this long from sign-in (no sliding: using it doesn't extend it). With the postgres profile
+  # sessions are in the database, so they survive a restart and work on every server; in memory they don't.
+  session-valid-days: 30
+  # How often revoked and expired sessions are deleted. 0 = never.
+  session-sweep-minutes: 60
+  # Numbers that get an admin account at startup, comma-separated.
+  admin-mobiles: ${ADMIN_MOBILES:}
+  # Signs session tokens: required, 32+ characters.
+  token-secret: ${AUTH_TOKEN_SECRET:}
+
+# Ratings, favourites and gift cards.
+relationship:
+  # A visit can be rated (customer and professional alike) for this many days after it is done.
+  rating-days: 7
+  rating-tags: ["On time", "Thorough", "Friendly", "Followed instructions", "Left it tidy", "Came late", "Missed some spots"]
+  max-favourites: 20
+  # Gift card values on sale (rupees) and how long a card can be used.
+  gift-card-amounts: [250, 500, 1000, 2000]
+  gift-card-days: 365
+  # Wrong gift card codes allowed per account in the window, then 429.
+  redeem-attempts: 5
+  redeem-window-minutes: 60
+
+partner:
+  # The platform keeps this share of what a customer pays; the professional's payout is the rest.
+  commission-percent: 20
+
+# Device integrity: whether a sensitive request came from a real phone running our app (IntegrityGuard). Per action:
+# "off" (nothing checked), "record" (the verdict goes to the log and the audit trail, the request goes ahead) or
+# "block" (record, and refuse anything but a pass with 403 DEVICE_CHECK_FAILED). Quote the words: YAML reads a bare
+# off as false. Every action is off until Play Integrity and App Attest are set up (README, Device integrity); the
+# server refuses to start with "block" while no verifier is.
+integrity:
+  actions:
+    partner-sign-in: "off"
+    partner-arrived: "off"
+    partner-start: "off"
+    wallet-top-up: "off"
+    gift-card-buy: "off"
+    referral: "off"
+
+# Every log line written while a request runs says which app, version, platform, phone and install sent it (the
+# X-Client-* and X-Install-Id headers, cleaned; see ClientInfoFilter). A dash means the request didn't say.
+logging:
+  pattern:
+    level: "%5p [%X{app:--} %X{appVersion:--} %X{platform:--} %X{device:--} %X{installId:--}]"
+
+# The API description and Swagger UI are for developers: off unless a profile (dev) turns them on.
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+    path: /swagger-ui.html
+    operations-sorter: method
+    tags-sorter: alpha
+
+# Rate limits on the API, per client address and per signed-in account. A request counts against the first rule
+# whose paths match, so a new endpoint falls under "everything" until it is given a rule of its own. Counts are kept
+# in each server's memory (several servers each allow the limit). Mobile networks put many customers behind one
+# address, so the per-address limits are generous; the per-account ones are the tighter check.
+rate-limit:
+  enabled: true
+  # Proxies in front of the server (load balancer, ingress), by address: only their X-Forwarded-For is believed.
+  trusted-proxies: []
+  max-keys: 100000
+  rules:
+    - name: sign-in
+      paths: ["/api/v1/auth/**"]
+      per-address: 30
+      window: 1m
+    - name: lookups
+      paths: ["/api/v1/maids/search", "/api/v1/maids/search/**", "/api/v1/maids/*/availability",
+              "/api/v1/maids/*/slots", "/api/v1/places/**", "/api/v1/cart/quote", "/api/v1/cart/slots",
+              "/api/v1/quotes", "/api/v1/cities/match", "/api/v1/waitlist"]
+      per-address: 240
+      per-account: 120
+      window: 1m
+    - name: everything
+      paths: ["/api/**"]
+      per-address: 1200
+      per-account: 600
+      window: 1m
+
+# Push notifications, for what live updates carry (ids only). Without credentials a platform's pushes are written to
+# the log instead (simulated). Paths to key files, never the keys themselves, and keep those files out of the repo.
+push:
+  fcm:
+    # Firebase console → Project settings → General: the project ID.
+    project-id: ${FCM_PROJECT_ID:}
+    # Firebase console → Project settings → Service accounts → Generate new private key (a JSON file).
+    service-account-file: ${FCM_SERVICE_ACCOUNT_FILE:}
+  apns:
+    # Apple developer account → Membership: Team ID. Keys → a key with Apple Push Notifications service: its Key ID
+    # and the AuthKey_<KeyID>.p8 file (downloadable once).
+    team-id: ${APNS_TEAM_ID:}
+    key-id: ${APNS_KEY_ID:}
+    key-file: ${APNS_KEY_FILE:}
+    bundle-id: ${APNS_BUNDLE_ID:}
+    # true for development (Xcode-installed) builds, false for TestFlight and App Store builds.
+    sandbox: ${APNS_SANDBOX:true}
+
+# Several servers on one PostgreSQL database (storage: postgres): connections kept for cross-server locks.
+cluster:
+  lock-connections: 10
+  lock-wait-seconds: 10
