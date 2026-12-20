@@ -1,0 +1,1484 @@
+{
+  "heroImage": "/media/hero_help.jpg",
+  "defaultPriceFactor": 0.9,
+  "priceFactors": {
+    "bengaluru": 1.0,
+    "mumbai": 1.0,
+    "delhi": 1.0,
+    "gurugram": 1.0,
+    "noida": 1.0,
+    "hyderabad": 1.0,
+    "chennai": 1.0,
+    "pune": 1.0,
+    "kolkata": 1.0,
+    "ahmedabad": 1.0
+  },
+  "skills": {
+    "CLEANING": {
+      "name": "Cleaning",
+      "image": "/media/svc_cleaning.jpg"
+    },
+    "DEEP_CLEANING": {
+      "name": "Deep cleaning",
+      "image": "/media/room_tidy.jpg"
+    },
+    "COOKING": {
+      "name": "Cooking",
+      "image": "/media/svc_cooking.jpg"
+    },
+    "LAUNDRY": {
+      "name": "Laundry",
+      "image": "/media/task_laundry.jpg"
+    },
+    "DISHWASHING": {
+      "name": "Dishwashing",
+      "image": "/media/svc_dishwashing.jpg"
+    },
+    "BABYSITTING": {
+      "name": "Babysitting help",
+      "image": "/media/task_babysitting.jpg"
+    },
+    "ELDER_CARE": {
+      "name": "Elder care help",
+      "image": "/media/task_eldercare.jpg"
+    }
+  },
+  "sections": [
+    {
+      "title": "Popular",
+      "subtitle": "What homes near you book most",
+      "serviceIds": [
+        "sweeping-mopping",
+        "utensils",
+        "bathroom-cleaning",
+        "kitchen-cleaning",
+        "home-cooking",
+        "laundry"
+      ]
+    }
+  ],
+  "categories": [
+    {
+      "id": "cleaning",
+      "name": "Cleaning"
+    },
+    {
+      "id": "kitchen",
+      "name": "Kitchen"
+    },
+    {
+      "id": "laundry",
+      "name": "Laundry"
+    },
+    {
+      "id": "home-help",
+      "name": "Home help"
+    },
+    {
+      "id": "care",
+      "name": "Care"
+    }
+  ],
+  "services": [
+    {
+      "id": "sweeping-mopping",
+      "name": "Sweeping & Mopping",
+      "category": "cleaning",
+      "skill": "CLEANING",
+      "image": "/media/task_mopping.jpg",
+      "badge": null,
+      "rating": 4.8,
+      "ratingCount": 2140,
+      "durations": [
+        {
+          "minutes": 30,
+          "price": 47,
+          "mrp": 125
+        },
+        {
+          "minutes": 60,
+          "price": 79,
+          "mrp": 250
+        },
+        {
+          "minutes": 90,
+          "price": 115,
+          "mrp": 375
+        }
+      ],
+      "defaultMinutes": 30,
+      "summary": "Floors of the rooms you choose, swept and mopped.",
+      "included": [
+        "Sweeping and mopping floors of the rooms you choose",
+        "Under beds and sofas that can be reached without moving them",
+        "Doormats shaken out"
+      ],
+      "excluded": [
+        "Balcony or outdoor floors",
+        "Moving heavy furniture",
+        "Scrubbing stains or marble polishing",
+        "Cleaning liquids (from your home)"
+      ],
+      "steps": [
+        {
+          "title": "Plan the work",
+          "body": "Your professional walks through the tasks with you and agrees what to do first."
+        },
+        {
+          "title": "Get it done",
+          "body": "They work through each task in the time you booked, using your supplies or theirs."
+        },
+        {
+          "title": "Check together",
+          "body": "Look over the work before they leave and say if anything needs another go."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Do I need to provide supplies?",
+          "answer": "Your professional brings basic cloths and a mop. Cleaning liquids and anything special come from your home, so the products suit your surfaces."
+        },
+        {
+          "question": "How many rooms fit in 30 minutes?",
+          "answer": "Usually a 1 BHK or two rooms of a larger home. Book 60 minutes for a 2 or 3 BHK."
+        },
+        {
+          "question": "Will one professional do all the tasks in my cart?",
+          "answer": "Yes. We send one professional who can do every task in your cart, one after the other."
+        },
+        {
+          "question": "Can I cancel?",
+          "answer": "Yes. Cancel from Bookings. The refund depends on how much notice you give, and the app shows it before you confirm."
+        }
+      ],
+      "pairsWith": [
+        "utensils",
+        "bathroom-cleaning",
+        "dusting-wiping"
+      ]
+    },
+    {
+      "id": "dusting-wiping",
+      "name": "Dusting & Wiping",
+      "category": "cleaning",
+      "skill": "CLEANING",
+      "image": "/media/task_dusting.jpg",
+      "badge": null,
+      "rating": 4.7,
+      "ratingCount": 1380,
+      "durations": [
+        {
+          "minutes": 30,
+          "price": 47,
+          "mrp": 125
+        },
+        {
+          "minutes": 60,
+          "price": 79,
+          "mrp": 250
+        },
+        {
+          "minutes": 90,
+          "price": 115,
+          "mrp": 375
+        }
+      ],
+      "defaultMinutes": 30,
+      "summary": "Surfaces, shelves and furniture dusted and wiped down.",
+      "included": [
+        "Dusting tables, shelves, cupboards and window sills",
+        "Wiping switchboards, doors and handles",
+        "Wiping TV units and side tables"
+      ],
+      "excluded": [
+        "Ceiling fans and lights (book Fan Cleaning)",
+        "Inside cupboards",
+        "Washing curtains",
+        "Fragile decor the professional can't reach safely"
+      ],
+      "steps": [
+        {
+          "title": "Plan the work",
+          "body": "Your professional walks through the tasks with you and agrees what to do first."
+        },
+        {
+          "title": "Get it done",
+          "body": "They work through each task in the time you booked, using your supplies or theirs."
+        },
+        {
+          "title": "Check together",
+          "body": "Look over the work before they leave and say if anything needs another go."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Do I need to provide supplies?",
+          "answer": "Your professional brings basic cloths and a mop. Cleaning liquids and anything special come from your home, so the products suit your surfaces."
+        },
+        {
+          "question": "Will they clean electronics?",
+          "answer": "They dust the outside of switched-off electronics with a dry cloth. Screens are wiped only with a cloth you provide."
+        },
+        {
+          "question": "Will one professional do all the tasks in my cart?",
+          "answer": "Yes. We send one professional who can do every task in your cart, one after the other."
+        }
+      ],
+      "pairsWith": [
+        "sweeping-mopping",
+        "fan-cleaning",
+        "window-cleaning"
+      ]
+    },
+    {
+      "id": "bathroom-cleaning",
+      "name": "Bathroom Cleaning",
+      "category": "cleaning",
+      "skill": "CLEANING",
+      "image": "/media/task_bathroom.jpg",
+      "badge": null,
+      "rating": 4.8,
+      "ratingCount": 1975,
+      "durations": [
+        {
+          "minutes": 30,
+          "price": 59,
+          "mrp": 149
+        },
+        {
+          "minutes": 60,
+          "price": 99,
+          "mrp": 299
+        },
+        {
+          "minutes": 90,
+          "price": 145,
+          "mrp": 449
+        }
+      ],
+      "defaultMinutes": 30,
+      "summary": "Toilet, basin, shower area and tiles scrubbed and rinsed.",
+      "included": [
+        "Scrubbing the toilet, basin and taps",
+        "Cleaning the shower area and wall tiles within reach",
+        "Wiping mirrors and fittings",
+        "Mopping the bathroom floor"
+      ],
+      "excluded": [
+        "Removing hard-water stains with acid",
+        "Ceiling and exhaust fan",
+        "Plumbing repairs",
+        "Toilet cleaner and brushes (from your home)"
+      ],
+      "steps": [
+        {
+          "title": "Plan the work",
+          "body": "Your professional walks through the tasks with you and agrees what to do first."
+        },
+        {
+          "title": "Get it done",
+          "body": "They work through each task in the time you booked, using your supplies or theirs."
+        },
+        {
+          "title": "Check together",
+          "body": "Look over the work before they leave and say if anything needs another go."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Do I need to provide supplies?",
+          "answer": "Your professional brings basic cloths and a mop. Cleaning liquids and anything special come from your home, so the products suit your surfaces."
+        },
+        {
+          "question": "How many bathrooms fit in 30 minutes?",
+          "answer": "One bathroom of a usual size. Book 60 minutes for two."
+        },
+        {
+          "question": "Can I cancel?",
+          "answer": "Yes. Cancel from Bookings. The refund depends on how much notice you give, and the app shows it before you confirm."
+        }
+      ],
+      "pairsWith": [
+        "sweeping-mopping",
+        "kitchen-cleaning",
+        "utensils"
+      ]
+    },
+    {
+      "id": "kitchen-cleaning",
+      "name": "Kitchen Cleaning",
+      "category": "cleaning",
+      "skill": "CLEANING",
+      "image": "/media/task_kitchen.jpg",
+      "badge": null,
+      "rating": 4.7,
+      "ratingCount": 1520,
+      "durations": [
+        {
+          "minutes": 30,
+          "price": 59,
+          "mrp": 149
+        },
+        {
+          "minutes": 60,
+          "price": 99,
+          "mrp": 299
+        },
+        {
+          "minutes": 90,
+          "price": 145,
+          "mrp": 449
+        }
+      ],
+      "defaultMinutes": 30,
+      "summary": "Counters, stove, sink and outer surfaces cleaned.",
+      "included": [
+        "Cleaning the counter tops and backsplash",
+        "Wiping the stove and the outside of the chimney",
+        "Scrubbing the sink",
+        "Wiping outer cabinet doors"
+      ],
+      "excluded": [
+        "Inside of cabinets (book Kitchen Cabinets)",
+        "Inside the fridge (book Fridge Cleaning)",
+        "Chimney filters",
+        "Washing utensils (book Utensils)"
+      ],
+      "steps": [
+        {
+          "title": "Plan the work",
+          "body": "Your professional walks through the tasks with you and agrees what to do first."
+        },
+        {
+          "title": "Get it done",
+          "body": "They work through each task in the time you booked, using your supplies or theirs."
+        },
+        {
+          "title": "Check together",
+          "body": "Look over the work before they leave and say if anything needs another go."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Do I need to provide supplies?",
+          "answer": "Your professional brings basic cloths and a mop. Cleaning liquids and anything special come from your home, so the products suit your surfaces."
+        },
+        {
+          "question": "Do they degrease the chimney?",
+          "answer": "They wipe the outside of the chimney. Filters need a specialist service."
+        },
+        {
+          "question": "Will one professional do all the tasks in my cart?",
+          "answer": "Yes. We send one professional who can do every task in your cart, one after the other."
+        }
+      ],
+      "pairsWith": [
+        "utensils",
+        "kitchen-cabinets",
+        "fridge-cleaning"
+      ]
+    },
+    {
+      "id": "fridge-cleaning",
+      "name": "Fridge Cleaning",
+      "category": "cleaning",
+      "skill": "CLEANING",
+      "image": "/media/task_fridge.jpg",
+      "badge": "New",
+      "rating": 4.8,
+      "ratingCount": 640,
+      "durations": [
+        {
+          "minutes": 60,
+          "price": 119,
+          "mrp": 299
+        },
+        {
+          "minutes": 90,
+          "price": 169,
+          "mrp": 449
+        },
+        {
+          "minutes": 120,
+          "price": 219,
+          "mrp": 599
+        }
+      ],
+      "defaultMinutes": 60,
+      "summary": "Fridge emptied, shelves washed, inside wiped and put back in order.",
+      "included": [
+        "Taking food out and putting it back in order",
+        "Washing shelves, trays and door racks",
+        "Wiping the inside and the door seal",
+        "Wiping the outside"
+      ],
+      "excluded": [
+        "Defrosting a freezer with thick ice",
+        "Repairs or gas refills",
+        "Throwing out food without asking you"
+      ],
+      "steps": [
+        {
+          "title": "Plan the work",
+          "body": "Your professional walks through the tasks with you and agrees what to do first."
+        },
+        {
+          "title": "Get it done",
+          "body": "They work through each task in the time you booked, using your supplies or theirs."
+        },
+        {
+          "title": "Check together",
+          "body": "Look over the work before they leave and say if anything needs another go."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Should I switch the fridge off?",
+          "answer": "Your professional switches it off while cleaning and back on when done. Keep a cool bag ready for things that spoil fast."
+        },
+        {
+          "question": "Do I need to provide supplies?",
+          "answer": "Your professional brings basic cloths and a mop. Cleaning liquids and anything special come from your home, so the products suit your surfaces."
+        },
+        {
+          "question": "Can I cancel?",
+          "answer": "Yes. Cancel from Bookings. The refund depends on how much notice you give, and the app shows it before you confirm."
+        }
+      ],
+      "pairsWith": [
+        "kitchen-cleaning",
+        "kitchen-cabinets",
+        "utensils"
+      ]
+    },
+    {
+      "id": "window-cleaning",
+      "name": "Window Cleaning",
+      "category": "cleaning",
+      "skill": "CLEANING",
+      "image": "/media/task_window.jpg",
+      "badge": null,
+      "rating": 4.6,
+      "ratingCount": 870,
+      "durations": [
+        {
+          "minutes": 30,
+          "price": 55,
+          "mrp": 139
+        },
+        {
+          "minutes": 60,
+          "price": 95,
+          "mrp": 279
+        },
+        {
+          "minutes": 90,
+          "price": 139,
+          "mrp": 419
+        }
+      ],
+      "defaultMinutes": 30,
+      "summary": "Glass, frames and grills of the windows you choose, cleaned from inside.",
+      "included": [
+        "Cleaning window glass from the inside",
+        "Wiping frames, sills and grills",
+        "Sliding tracks brushed out"
+      ],
+      "excluded": [
+        "Outside glass that can't be reached safely",
+        "Work on ladders above one floor's height",
+        "Curtains and blinds"
+      ],
+      "steps": [
+        {
+          "title": "Plan the work",
+          "body": "Your professional walks through the tasks with you and agrees what to do first."
+        },
+        {
+          "title": "Get it done",
+          "body": "They work through each task in the time you booked, using your supplies or theirs."
+        },
+        {
+          "title": "Check together",
+          "body": "Look over the work before they leave and say if anything needs another go."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Will they clean the outside of the glass?",
+          "answer": "Only where it can be reached safely from inside, for example through a grill or a sliding window."
+        },
+        {
+          "question": "Do I need to provide supplies?",
+          "answer": "Your professional brings basic cloths and a mop. Cleaning liquids and anything special come from your home, so the products suit your surfaces."
+        },
+        {
+          "question": "Will one professional do all the tasks in my cart?",
+          "answer": "Yes. We send one professional who can do every task in your cart, one after the other."
+        }
+      ],
+      "pairsWith": [
+        "dusting-wiping",
+        "balcony-cleaning",
+        "fan-cleaning"
+      ]
+    },
+    {
+      "id": "balcony-cleaning",
+      "name": "Balcony Cleaning",
+      "category": "cleaning",
+      "skill": "CLEANING",
+      "image": "/media/task_balcony.jpg",
+      "badge": "New",
+      "rating": 4.7,
+      "ratingCount": 520,
+      "durations": [
+        {
+          "minutes": 30,
+          "price": 55,
+          "mrp": 139
+        },
+        {
+          "minutes": 60,
+          "price": 95,
+          "mrp": 279
+        },
+        {
+          "minutes": 90,
+          "price": 139,
+          "mrp": 419
+        }
+      ],
+      "defaultMinutes": 30,
+      "summary": "Balcony floor swept and washed, railings and ledges wiped.",
+      "included": [
+        "Sweeping and washing the balcony floor",
+        "Wiping railings, ledges and the drain cover",
+        "Clearing dry leaves and dust"
+      ],
+      "excluded": [
+        "Moving heavy planters",
+        "Pressure washing",
+        "Bird-net installation or repair"
+      ],
+      "steps": [
+        {
+          "title": "Plan the work",
+          "body": "Your professional walks through the tasks with you and agrees what to do first."
+        },
+        {
+          "title": "Get it done",
+          "body": "They work through each task in the time you booked, using your supplies or theirs."
+        },
+        {
+          "title": "Check together",
+          "body": "Look over the work before they leave and say if anything needs another go."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can they water my plants?",
+          "answer": "Yes, ask your professional at the start of the visit. Pruning and repotting are not included."
+        },
+        {
+          "question": "Do I need to provide supplies?",
+          "answer": "Your professional brings basic cloths and a mop. Cleaning liquids and anything special come from your home, so the products suit your surfaces."
+        },
+        {
+          "question": "Will one professional do all the tasks in my cart?",
+          "answer": "Yes. We send one professional who can do every task in your cart, one after the other."
+        }
+      ],
+      "pairsWith": [
+        "sweeping-mopping",
+        "window-cleaning",
+        "laundry"
+      ]
+    },
+    {
+      "id": "fan-cleaning",
+      "name": "Fan Cleaning",
+      "category": "cleaning",
+      "skill": "CLEANING",
+      "image": "/media/task_fan.jpg",
+      "badge": null,
+      "rating": 4.7,
+      "ratingCount": 760,
+      "durations": [
+        {
+          "minutes": 30,
+          "price": 49,
+          "mrp": 129
+        },
+        {
+          "minutes": 60,
+          "price": 85,
+          "mrp": 259
+        },
+        {
+          "minutes": 90,
+          "price": 125,
+          "mrp": 389
+        }
+      ],
+      "defaultMinutes": 30,
+      "summary": "Ceiling fan blades and lights dusted and wiped.",
+      "included": [
+        "Dusting and wiping ceiling fan blades",
+        "Wiping light fittings that are switched off",
+        "Catching dust with a sheet below"
+      ],
+      "excluded": [
+        "Taking fans apart",
+        "Electrical repairs",
+        "Fans above a safe ladder height"
+      ],
+      "steps": [
+        {
+          "title": "Plan the work",
+          "body": "Your professional walks through the tasks with you and agrees what to do first."
+        },
+        {
+          "title": "Get it done",
+          "body": "They work through each task in the time you booked, using your supplies or theirs."
+        },
+        {
+          "title": "Check together",
+          "body": "Look over the work before they leave and say if anything needs another go."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "How many fans fit in 30 minutes?",
+          "answer": "About three ceiling fans, depending on how dusty they are."
+        },
+        {
+          "question": "Do I need a ladder?",
+          "answer": "Yes, please keep a steady ladder or stool ready. Your professional doesn't carry one."
+        },
+        {
+          "question": "Will one professional do all the tasks in my cart?",
+          "answer": "Yes. We send one professional who can do every task in your cart, one after the other."
+        }
+      ],
+      "pairsWith": [
+        "dusting-wiping",
+        "sweeping-mopping",
+        "window-cleaning"
+      ]
+    },
+    {
+      "id": "kitchen-cabinets",
+      "name": "Kitchen Cabinets",
+      "category": "cleaning",
+      "skill": "CLEANING",
+      "image": "/media/task_cabinets.jpg",
+      "badge": null,
+      "rating": 4.6,
+      "ratingCount": 480,
+      "durations": [
+        {
+          "minutes": 60,
+          "price": 119,
+          "mrp": 299
+        },
+        {
+          "minutes": 90,
+          "price": 169,
+          "mrp": 449
+        },
+        {
+          "minutes": 120,
+          "price": 219,
+          "mrp": 599
+        }
+      ],
+      "defaultMinutes": 60,
+      "summary": "Cabinets emptied, wiped inside and out, and things put back neatly.",
+      "included": [
+        "Taking things out of the cabinets you choose",
+        "Wiping shelves inside and the doors outside",
+        "Putting things back in order",
+        "Wiping handles and hinges"
+      ],
+      "excluded": [
+        "Removing grease that needs a degreasing service",
+        "Pest control",
+        "Throwing things away without asking you"
+      ],
+      "steps": [
+        {
+          "title": "Plan the work",
+          "body": "Your professional walks through the tasks with you and agrees what to do first."
+        },
+        {
+          "title": "Get it done",
+          "body": "They work through each task in the time you booked, using your supplies or theirs."
+        },
+        {
+          "title": "Check together",
+          "body": "Look over the work before they leave and say if anything needs another go."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Do I need to provide supplies?",
+          "answer": "Your professional brings basic cloths and a mop. Cleaning liquids and anything special come from your home, so the products suit your surfaces."
+        },
+        {
+          "question": "How many cabinets fit in 60 minutes?",
+          "answer": "About four upper or lower cabinets of a usual kitchen."
+        },
+        {
+          "question": "Can I cancel?",
+          "answer": "Yes. Cancel from Bookings. The refund depends on how much notice you give, and the app shows it before you confirm."
+        }
+      ],
+      "pairsWith": [
+        "kitchen-cleaning",
+        "fridge-cleaning",
+        "utensils"
+      ]
+    },
+    {
+      "id": "wardrobe-organising",
+      "name": "Wardrobe Organising",
+      "category": "cleaning",
+      "skill": "CLEANING",
+      "image": "/media/task_wardrobe.jpg",
+      "badge": null,
+      "rating": 4.8,
+      "ratingCount": 410,
+      "durations": [
+        {
+          "minutes": 60,
+          "price": 115,
+          "mrp": 289
+        },
+        {
+          "minutes": 90,
+          "price": 165,
+          "mrp": 429
+        },
+        {
+          "minutes": 120,
+          "price": 209,
+          "mrp": 569
+        }
+      ],
+      "defaultMinutes": 60,
+      "summary": "Clothes sorted, folded and arranged; shelves wiped.",
+      "included": [
+        "Taking clothes out and wiping the shelves",
+        "Folding and arranging clothes your way",
+        "Sorting by type, season or person"
+      ],
+      "excluded": [
+        "Washing or ironing (book Laundry or Ironing & Folding)",
+        "Repairs to the wardrobe",
+        "Throwing clothes away without asking you"
+      ],
+      "steps": [
+        {
+          "title": "Plan the work",
+          "body": "Your professional walks through the tasks with you and agrees what to do first."
+        },
+        {
+          "title": "Get it done",
+          "body": "They work through each task in the time you booked, using your supplies or theirs."
+        },
+        {
+          "title": "Check together",
+          "body": "Look over the work before they leave and say if anything needs another go."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Will they decide what to keep?",
+          "answer": "No. They sort and arrange; you decide what stays and what goes."
+        },
+        {
+          "question": "Will one professional do all the tasks in my cart?",
+          "answer": "Yes. We send one professional who can do every task in your cart, one after the other."
+        },
+        {
+          "question": "Can I cancel?",
+          "answer": "Yes. Cancel from Bookings. The refund depends on how much notice you give, and the app shows it before you confirm."
+        }
+      ],
+      "pairsWith": [
+        "ironing-folding",
+        "laundry",
+        "dusting-wiping"
+      ]
+    },
+    {
+      "id": "utensils",
+      "name": "Utensils",
+      "category": "kitchen",
+      "skill": "DISHWASHING",
+      "image": "/media/task_utensils.jpg",
+      "badge": null,
+      "rating": 4.8,
+      "ratingCount": 3120,
+      "durations": [
+        {
+          "minutes": 30,
+          "price": 47,
+          "mrp": 119
+        },
+        {
+          "minutes": 60,
+          "price": 79,
+          "mrp": 239
+        },
+        {
+          "minutes": 90,
+          "price": 115,
+          "mrp": 359
+        }
+      ],
+      "defaultMinutes": 30,
+      "summary": "Dishes, pots and pans washed, dried and put away.",
+      "included": [
+        "Washing plates, glasses, pots and pans",
+        "Drying and putting them away",
+        "Wiping the sink and the counter after"
+      ],
+      "excluded": [
+        "Silver polishing",
+        "Washing large festival cookware",
+        "Dishwasher repairs",
+        "Dish soap and scrubbers (from your home)"
+      ],
+      "steps": [
+        {
+          "title": "Plan the work",
+          "body": "Your professional walks through the tasks with you and agrees what to do first."
+        },
+        {
+          "title": "Get it done",
+          "body": "They work through each task in the time you booked, using your supplies or theirs."
+        },
+        {
+          "title": "Check together",
+          "body": "Look over the work before they leave and say if anything needs another go."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "How many dishes fit in 30 minutes?",
+          "answer": "The dishes of a day's meals for a family of three or four."
+        },
+        {
+          "question": "Do I need to provide supplies?",
+          "answer": "Your professional brings basic cloths and a mop. Cleaning liquids and anything special come from your home, so the products suit your surfaces."
+        },
+        {
+          "question": "Will one professional do all the tasks in my cart?",
+          "answer": "Yes. We send one professional who can do every task in your cart, one after the other."
+        }
+      ],
+      "pairsWith": [
+        "kitchen-cleaning",
+        "sweeping-mopping",
+        "kitchen-prep"
+      ]
+    },
+    {
+      "id": "kitchen-prep",
+      "name": "Kitchen Prep",
+      "category": "kitchen",
+      "skill": "COOKING",
+      "image": "/media/task_chopping.jpg",
+      "badge": null,
+      "rating": 4.7,
+      "ratingCount": 890,
+      "durations": [
+        {
+          "minutes": 30,
+          "price": 55,
+          "mrp": 139
+        },
+        {
+          "minutes": 60,
+          "price": 95,
+          "mrp": 279
+        },
+        {
+          "minutes": 90,
+          "price": 139,
+          "mrp": 419
+        }
+      ],
+      "defaultMinutes": 30,
+      "summary": "Vegetables washed, peeled and chopped; dough and batter made.",
+      "included": [
+        "Washing, peeling and chopping vegetables",
+        "Kneading dough or grinding batter",
+        "Cleaning and storing prepped items in your containers"
+      ],
+      "excluded": [
+        "Cooking full meals (book Home Cooking)",
+        "Buying groceries",
+        "Cleaning meat or fish"
+      ],
+      "steps": [
+        {
+          "title": "Plan the work",
+          "body": "Your professional walks through the tasks with you and agrees what to do first."
+        },
+        {
+          "title": "Get it done",
+          "body": "They work through each task in the time you booked, using your supplies or theirs."
+        },
+        {
+          "title": "Check together",
+          "body": "Look over the work before they leave and say if anything needs another go."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can they cut to my style?",
+          "answer": "Yes. Tell your professional the size and style you want at the start."
+        },
+        {
+          "question": "Will one professional do all the tasks in my cart?",
+          "answer": "Yes. We send one professional who can do every task in your cart, one after the other."
+        },
+        {
+          "question": "Can I cancel?",
+          "answer": "Yes. Cancel from Bookings. The refund depends on how much notice you give, and the app shows it before you confirm."
+        }
+      ],
+      "pairsWith": [
+        "home-cooking",
+        "utensils",
+        "kitchen-cleaning"
+      ]
+    },
+    {
+      "id": "home-cooking",
+      "name": "Home Cooking",
+      "category": "kitchen",
+      "skill": "COOKING",
+      "image": "/media/svc_cooking.jpg",
+      "badge": null,
+      "rating": 4.8,
+      "ratingCount": 2450,
+      "durations": [
+        {
+          "minutes": 60,
+          "price": 129,
+          "mrp": 329
+        },
+        {
+          "minutes": 90,
+          "price": 185,
+          "mrp": 489
+        },
+        {
+          "minutes": 120,
+          "price": 239,
+          "mrp": 649
+        }
+      ],
+      "defaultMinutes": 60,
+      "summary": "Home-style meals cooked in your kitchen, to your taste.",
+      "included": [
+        "Cooking meals with your ingredients and recipes",
+        "Basic prep for the dishes being cooked",
+        "Wiping the stove and counter after cooking"
+      ],
+      "excluded": [
+        "Buying groceries",
+        "Washing all the day's dishes (add Utensils)",
+        "Catering for parties"
+      ],
+      "steps": [
+        {
+          "title": "Plan the work",
+          "body": "Your professional walks through the tasks with you and agrees what to do first."
+        },
+        {
+          "title": "Get it done",
+          "body": "They work through each task in the time you booked, using your supplies or theirs."
+        },
+        {
+          "title": "Check together",
+          "body": "Look over the work before they leave and say if anything needs another go."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "What can they cook?",
+          "answer": "Everyday home food: rotis, rice, dal, sabzi and the like. Share recipes or ask for regional dishes."
+        },
+        {
+          "question": "How much fits in 60 minutes?",
+          "answer": "A simple meal of three items for a family of four."
+        },
+        {
+          "question": "Will one professional do all the tasks in my cart?",
+          "answer": "Yes. We send one professional who can do every task in your cart, one after the other."
+        },
+        {
+          "question": "Can I cancel?",
+          "answer": "Yes. Cancel from Bookings. The refund depends on how much notice you give, and the app shows it before you confirm."
+        }
+      ],
+      "pairsWith": [
+        "kitchen-prep",
+        "utensils",
+        "kitchen-cleaning"
+      ]
+    },
+    {
+      "id": "laundry",
+      "name": "Laundry",
+      "category": "laundry",
+      "skill": "LAUNDRY",
+      "image": "/media/task_laundry.jpg",
+      "badge": null,
+      "rating": 4.7,
+      "ratingCount": 1290,
+      "durations": [
+        {
+          "minutes": 30,
+          "price": 49,
+          "mrp": 129
+        },
+        {
+          "minutes": 60,
+          "price": 85,
+          "mrp": 259
+        },
+        {
+          "minutes": 90,
+          "price": 125,
+          "mrp": 389
+        }
+      ],
+      "defaultMinutes": 30,
+      "summary": "Clothes washed in your machine or by hand, and hung to dry.",
+      "included": [
+        "Loading and running your washing machine",
+        "Hand-washing delicate clothes",
+        "Hanging clothes to dry",
+        "Folding dry clothes"
+      ],
+      "excluded": [
+        "Dry cleaning",
+        "Ironing (book Ironing & Folding)",
+        "Detergent (from your home)"
+      ],
+      "steps": [
+        {
+          "title": "Plan the work",
+          "body": "Your professional walks through the tasks with you and agrees what to do first."
+        },
+        {
+          "title": "Get it done",
+          "body": "They work through each task in the time you booked, using your supplies or theirs."
+        },
+        {
+          "title": "Check together",
+          "body": "Look over the work before they leave and say if anything needs another go."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Do I need a washing machine?",
+          "answer": "No, but it helps. Without one, a 30-minute visit covers a small bucket of clothes washed by hand."
+        },
+        {
+          "question": "Will one professional do all the tasks in my cart?",
+          "answer": "Yes. We send one professional who can do every task in your cart, one after the other."
+        },
+        {
+          "question": "Can I cancel?",
+          "answer": "Yes. Cancel from Bookings. The refund depends on how much notice you give, and the app shows it before you confirm."
+        }
+      ],
+      "pairsWith": [
+        "ironing-folding",
+        "wardrobe-organising",
+        "balcony-cleaning"
+      ]
+    },
+    {
+      "id": "ironing-folding",
+      "name": "Ironing & Folding",
+      "category": "laundry",
+      "skill": "LAUNDRY",
+      "image": "/media/task_ironing.jpg",
+      "badge": null,
+      "rating": 4.7,
+      "ratingCount": 980,
+      "durations": [
+        {
+          "minutes": 30,
+          "price": 49,
+          "mrp": 129
+        },
+        {
+          "minutes": 60,
+          "price": 85,
+          "mrp": 259
+        },
+        {
+          "minutes": 90,
+          "price": 125,
+          "mrp": 389
+        }
+      ],
+      "defaultMinutes": 30,
+      "summary": "Clothes ironed with your iron, folded and put away.",
+      "included": [
+        "Ironing everyday clothes",
+        "Folding and stacking",
+        "Putting clothes away where you say"
+      ],
+      "excluded": [
+        "Silk, embroidered or other delicate fabrics",
+        "Steam pressing",
+        "Iron and board (from your home)"
+      ],
+      "steps": [
+        {
+          "title": "Plan the work",
+          "body": "Your professional walks through the tasks with you and agrees what to do first."
+        },
+        {
+          "title": "Get it done",
+          "body": "They work through each task in the time you booked, using your supplies or theirs."
+        },
+        {
+          "title": "Check together",
+          "body": "Look over the work before they leave and say if anything needs another go."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "How many clothes fit in 30 minutes?",
+          "answer": "About fifteen everyday pieces, such as shirts and trousers."
+        },
+        {
+          "question": "Will one professional do all the tasks in my cart?",
+          "answer": "Yes. We send one professional who can do every task in your cart, one after the other."
+        },
+        {
+          "question": "Can I cancel?",
+          "answer": "Yes. Cancel from Bookings. The refund depends on how much notice you give, and the app shows it before you confirm."
+        }
+      ],
+      "pairsWith": [
+        "laundry",
+        "wardrobe-organising",
+        "dusting-wiping"
+      ]
+    },
+    {
+      "id": "hourly-help",
+      "name": "Hourly Help",
+      "category": "home-help",
+      "skill": "CLEANING",
+      "image": "/media/hero_help.jpg",
+      "badge": null,
+      "rating": 4.8,
+      "ratingCount": 1640,
+      "durations": [
+        {
+          "minutes": 60,
+          "price": 89,
+          "mrp": 249
+        },
+        {
+          "minutes": 90,
+          "price": 129,
+          "mrp": 369
+        },
+        {
+          "minutes": 120,
+          "price": 169,
+          "mrp": 489
+        },
+        {
+          "minutes": 180,
+          "price": 249,
+          "mrp": 729
+        },
+        {
+          "minutes": 240,
+          "price": 325,
+          "mrp": 969
+        }
+      ],
+      "defaultMinutes": 60,
+      "summary": "A professional for an hour or more, for whatever your home needs most.",
+      "included": [
+        "Any mix of cleaning, dishes and tidying you choose",
+        "You decide the order on the day",
+        "Same professional for the whole visit"
+      ],
+      "excluded": [
+        "Cooking full meals (book Home Cooking)",
+        "Work outside the home",
+        "Heavy lifting or repairs"
+      ],
+      "steps": [
+        {
+          "title": "Plan the work",
+          "body": "Your professional walks through the tasks with you and agrees what to do first."
+        },
+        {
+          "title": "Get it done",
+          "body": "They work through each task in the time you booked, using your supplies or theirs."
+        },
+        {
+          "title": "Check together",
+          "body": "Look over the work before they leave and say if anything needs another go."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "What can I ask for?",
+          "answer": "Everyday housework: cleaning, dishes, tidying, folding clothes. Tell your professional at the start."
+        },
+        {
+          "question": "Will one professional do all the tasks in my cart?",
+          "answer": "Yes. We send one professional who can do every task in your cart, one after the other."
+        },
+        {
+          "question": "Can I add more time during the visit?",
+          "answer": "Yes, if your professional is free after the visit. Add the time in the app and pay for it there."
+        },
+        {
+          "question": "Can I cancel?",
+          "answer": "Yes. Cancel from Bookings. The refund depends on how much notice you give, and the app shows it before you confirm."
+        }
+      ],
+      "pairsWith": [
+        "sweeping-mopping",
+        "utensils",
+        "laundry"
+      ]
+    },
+    {
+      "id": "packing-unpacking",
+      "name": "Packing & Unpacking",
+      "category": "home-help",
+      "skill": "CLEANING",
+      "image": "/media/task_packing.jpg",
+      "badge": null,
+      "rating": 4.6,
+      "ratingCount": 350,
+      "durations": [
+        {
+          "minutes": 30,
+          "price": 55,
+          "mrp": 139
+        },
+        {
+          "minutes": 60,
+          "price": 95,
+          "mrp": 279
+        },
+        {
+          "minutes": 90,
+          "price": 139,
+          "mrp": 419
+        }
+      ],
+      "defaultMinutes": 30,
+      "summary": "Help packing for a move or a trip, or unpacking and setting things in place.",
+      "included": [
+        "Packing clothes, books and kitchen things into your boxes",
+        "Labelling boxes",
+        "Unpacking and arranging in the new place"
+      ],
+      "excluded": [
+        "Packing material (from your home)",
+        "Moving boxes between homes",
+        "Furniture assembly"
+      ],
+      "steps": [
+        {
+          "title": "Plan the work",
+          "body": "Your professional walks through the tasks with you and agrees what to do first."
+        },
+        {
+          "title": "Get it done",
+          "body": "They work through each task in the time you booked, using your supplies or theirs."
+        },
+        {
+          "title": "Check together",
+          "body": "Look over the work before they leave and say if anything needs another go."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Do they bring boxes and tape?",
+          "answer": "No, please keep boxes, tape and bubble wrap ready."
+        },
+        {
+          "question": "Will one professional do all the tasks in my cart?",
+          "answer": "Yes. We send one professional who can do every task in your cart, one after the other."
+        },
+        {
+          "question": "Can I cancel?",
+          "answer": "Yes. Cancel from Bookings. The refund depends on how much notice you give, and the app shows it before you confirm."
+        }
+      ],
+      "pairsWith": [
+        "wardrobe-organising",
+        "kitchen-cabinets",
+        "sweeping-mopping"
+      ]
+    },
+    {
+      "id": "babysitting-help",
+      "name": "Babysitting Help",
+      "category": "care",
+      "skill": "BABYSITTING",
+      "image": "/media/task_babysitting.jpg",
+      "badge": "New",
+      "rating": 4.8,
+      "ratingCount": 310,
+      "durations": [
+        {
+          "minutes": 30,
+          "price": 69,
+          "mrp": 169
+        },
+        {
+          "minutes": 60,
+          "price": 119,
+          "mrp": 319
+        },
+        {
+          "minutes": 90,
+          "price": 169,
+          "mrp": 469
+        }
+      ],
+      "defaultMinutes": 30,
+      "summary": "An extra pair of hands with your child while you're at home.",
+      "included": [
+        "Playing with and watching your child at home",
+        "Help with meals and snacks you've made",
+        "Tidying toys after"
+      ],
+      "excluded": [
+        "Care while no adult is at home",
+        "Medical care or giving medicines",
+        "Bathing infants under one year"
+      ],
+      "steps": [
+        {
+          "title": "Plan the work",
+          "body": "Your professional walks through the tasks with you and agrees what to do first."
+        },
+        {
+          "title": "Get it done",
+          "body": "They work through each task in the time you booked, using your supplies or theirs."
+        },
+        {
+          "title": "Check together",
+          "body": "Look over the work before they leave and say if anything needs another go."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Do I need to be at home?",
+          "answer": "Yes. Babysitting help is for when a parent or another adult is at home."
+        },
+        {
+          "question": "Are professionals verified?",
+          "answer": "Every professional's ID is checked before they join, and customers rate every visit."
+        },
+        {
+          "question": "Can I cancel?",
+          "answer": "Yes. Cancel from Bookings. The refund depends on how much notice you give, and the app shows it before you confirm."
+        }
+      ],
+      "pairsWith": [
+        "laundry",
+        "utensils",
+        "home-cooking"
+      ]
+    },
+    {
+      "id": "elder-care-help",
+      "name": "Elder Care Help",
+      "category": "care",
+      "skill": "ELDER_CARE",
+      "image": "/media/task_eldercare.jpg",
+      "badge": "New",
+      "rating": 4.9,
+      "ratingCount": 260,
+      "durations": [
+        {
+          "minutes": 30,
+          "price": 69,
+          "mrp": 169
+        },
+        {
+          "minutes": 60,
+          "price": 119,
+          "mrp": 319
+        },
+        {
+          "minutes": 90,
+          "price": 169,
+          "mrp": 469
+        }
+      ],
+      "defaultMinutes": 30,
+      "summary": "Company and everyday help for an elderly family member at home.",
+      "included": [
+        "Company, conversation and short walks at home",
+        "Help with meals you've made",
+        "Reminding about routines you set"
+      ],
+      "excluded": [
+        "Nursing or medical care",
+        "Giving injections or medicines",
+        "Lifting someone who can't stand"
+      ],
+      "steps": [
+        {
+          "title": "Plan the work",
+          "body": "Your professional walks through the tasks with you and agrees what to do first."
+        },
+        {
+          "title": "Get it done",
+          "body": "They work through each task in the time you booked, using your supplies or theirs."
+        },
+        {
+          "title": "Check together",
+          "body": "Look over the work before they leave and say if anything needs another go."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Is this nursing care?",
+          "answer": "No. It is everyday help and company. For medical needs, please book a trained nurse."
+        },
+        {
+          "question": "Are professionals verified?",
+          "answer": "Every professional's ID is checked before they join, and customers rate every visit."
+        },
+        {
+          "question": "Can I cancel?",
+          "answer": "Yes. Cancel from Bookings. The refund depends on how much notice you give, and the app shows it before you confirm."
+        }
+      ],
+      "pairsWith": [
+        "home-cooking",
+        "laundry",
+        "utensils"
+      ]
+    }
+  ]
+}

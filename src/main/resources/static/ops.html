@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maid booking ops console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="ops.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232B45B5'/%3E%3Crect x='6' y='9' width='20' height='4' rx='2' fill='%23fff'/%3E%3Crect x='6' y='15' width='12' height='4' rx='2' fill='%23D9971A'/%3E%3Crect x='6' y='21' width='16' height='4' rx='2' fill='%23fff'/%3E%3C/svg%3E">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="8" fill="currentColor"/>
+        <rect x="6" y="9" width="20" height="4" rx="2" fill="#fff"/>
+        <rect x="6" y="15" width="12" height="4" rx="2" fill="var(--turmeric)"/>
+        <rect x="6" y="21" width="16" height="4" rx="2" fill="#fff"/>
+      </svg>
+      <span>Maid booking ops</span>
+    </div>
+    <div class="customer">
+      <span>Booking as</span>
+      <button class="btn btn-small" type="button" id="customer" data-signin-role="CUSTOMER"></button>
+      <button class="btn btn-small btn-quiet" type="button" id="admin" data-signin-role="ADMIN"></button>
+    </div>
+    <a class="docs-link" href="/">Customer app</a>
+    <a class="docs-link" href="/swagger-ui.html" target="_blank" rel="noopener">API docs</a>
+  </header>
+
+  <main class="workspace">
+    <aside class="roster" aria-labelledby="roster-title">
+      <div class="roster-head">
+        <h2 id="roster-title">Maids</h2>
+        <button type="button" class="btn btn-quiet" data-action="open-onboard">Onboard a maid</button>
+      </div>
+
+      <form id="search" class="search" novalidate>
+        <fieldset>
+          <legend>Who is free for a slot?</legend>
+          <div class="grid-2">
+            <label>Locality<input name="locality" list="localities" required placeholder="Indiranagar"></label>
+            <label>Service<select name="service" data-skill-options></select></label>
+          </div>
+          <div class="grid-date">
+            <label>Date<input type="date" name="date" required></label>
+            <label>From<input type="time" name="from" step="900" required></label>
+            <label>To<input type="time" name="to" step="900" required></label>
+          </div>
+          <div class="grid-3">
+            <label>Min rating<input type="number" name="minRating" min="0" max="5" step="0.1" placeholder="Any"></label>
+            <label>Max ₹ for slot<input type="number" name="maxPrice" min="0" step="50" placeholder="Any"></label>
+            <label>Gender<select name="gender">
+              <option value="">Any</option><option value="FEMALE">Female</option>
+              <option value="MALE">Male</option><option value="OTHER">Other</option>
+            </select></label>
+          </div>
+          <p class="fine">Times are in your time zone, <span data-browser-zone></span>.</p>
+          <div class="row">
+            <button type="submit" class="btn">Search</button>
+            <button type="button" class="btn btn-quiet" data-action="clear-search" hidden>Show all maids</button>
+          </div>
+        </fieldset>
+      </form>
+      <datalist id="localities"></datalist>
+
+      <p id="roster-note" class="roster-note" aria-live="polite"></p>
+      <ul id="maid-list" class="maid-list"></ul>
+      <div id="roster-empty" class="empty" hidden>
+        <p>No maids yet. Onboard one, or add three sample maids to try the whole flow.</p>
+        <button type="button" class="btn" data-action="seed">Add sample maids</button>
+      </div>
+    </aside>
+
+    <section id="detail" class="detail" aria-live="polite">
+      <div id="detail-empty" class="detail-empty">
+        <p class="detail-empty-lede">Pick a maid to see their week and book a visit.</p>
+        <p>Working hours show as a blue band. Click a day at any time to start a booking there.</p>
+      </div>
+
+      <div id="detail-body" hidden>
+        <header class="maid-head">
+          <h1 id="maid-name"></h1>
+          <p id="maid-facts" class="maid-facts"></p>
+        </header>
+
+        <section class="schedule" aria-labelledby="week-label">
+          <div class="schedule-bar">
+            <div class="week-nav">
+              <button type="button" class="btn btn-icon" data-action="week" data-step="-7" aria-label="Previous week">‹</button>
+              <h2 id="week-label"></h2>
+              <button type="button" class="btn btn-icon" data-action="week" data-step="7" aria-label="Next week">›</button>
+              <button type="button" class="btn btn-quiet btn-small" data-action="week" data-step="0">This week</button>
+            </div>
+            <ul class="legend" aria-label="Legend">
+              <li><i class="sw sw-hours"></i>Working hours</li>
+              <li><i class="sw sw-held"></i>Awaiting payment</li>
+              <li><i class="sw sw-paid"></i>Paid</li>
+              <li><i class="sw sw-new"></i>Your new booking</li>
+            </ul>
+          </div>
+          <div id="schedule" class="schedule-grid"></div>
+          <p class="fine">Times are in the maid’s time zone, <span data-maid-zone></span>.</p>
+        </section>
+
+        <form id="book" class="book" novalidate>
+          <h2>Book a visit</h2>
+          <div class="segmented" role="radiogroup" aria-label="Booking type">
+            <label><input type="radio" name="type" value="SCHEDULED" checked><span>Once</span></label>
+            <label><input type="radio" name="type" value="RECURRING"><span>Repeating</span></label>
+            <label><input type="radio" name="type" value="INSTANT"><span>Right now</span></label>
+          </div>
+          <div class="grid-4" data-when="SCHEDULED RECURRING">
+            <label>Service<select name="service" data-maid-skills></select></label>
+            <label>Date<input type="date" name="date"></label>
+            <label>From<input type="time" name="from" step="900"></label>
+            <label>To<input type="time" name="to" step="900"></label>
+          </div>
+          <div class="grid-4" data-when="INSTANT" hidden>
+            <label>Service<select name="instantService" data-maid-skills></select></label>
+            <label>For how long<select name="duration">
+              <option value="30">30 minutes</option><option value="60" selected>1 hour</option>
+              <option value="90">1½ hours</option><option value="120">2 hours</option><option value="180">3 hours</option>
+            </select></label>
+          </div>
+          <div class="grid-4" data-when="RECURRING" hidden>
+            <label>Repeat<select name="frequency">
+              <option value="WEEKLY">Every week</option><option value="DAILY">Every day</option>
+            </select></label>
+            <label>Ends<select name="ends">
+              <option value="count">After a number of visits</option>
+              <option value="until">On a date</option>
+              <option value="horizon">Keep going (90 days)</option>
+            </select></label>
+            <label data-ends="count">Visits<input type="number" name="count" min="1" value="4"></label>
+            <label data-ends="until" hidden>Last date<input type="date" name="until"></label>
+          </div>
+          <div class="book-foot">
+            <p id="book-quote" class="quote"></p>
+            <button type="submit" class="btn btn-primary">Book</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <section class="bookings" aria-labelledby="bookings-title">
+    <div class="section-head">
+      <h2 id="bookings-title">Bookings</h2>
+      <div class="row">
+        <label class="check"><input type="checkbox" id="only-mine"><span>Only <span data-customer-name></span>’s</span></label>
+        <button type="button" class="btn btn-quiet btn-small" data-action="refresh">Refresh</button>
+      </div>
+    </div>
+    <div id="booking-list"></div>
+  </section>
+
+  <section class="log" aria-labelledby="log-title">
+    <details id="log-box">
+      <summary><h2 id="log-title">Requests</h2><span id="log-count" class="count"></span>
+        <span class="fine">Every call this page makes to the API, newest first</span></summary>
+      <ol id="log" class="log-list"></ol>
+    </details>
+  </section>
+
+  <dialog id="onboard" aria-labelledby="onboard-title">
+    <form id="onboard-form" method="dialog" novalidate>
+      <h2 id="onboard-title">Onboard a maid</h2>
+      <div class="grid-2">
+        <label>Name<input name="name" required autocomplete="off"></label>
+        <label>Locality<input name="locality" list="localities" required></label>
+      </div>
+      <fieldset class="chips">
+        <legend>Services offered</legend>
+        <div data-skill-checks></div>
+      </fieldset>
+      <div class="grid-3">
+        <label>Hourly rate (₹)<input type="number" name="hourlyRate" min="1" step="10" value="300" required></label>
+        <label>Rating<input type="number" name="rating" min="0" max="5" step="0.1" value="4.5" required></label>
+        <label>Gender<select name="gender">
+          <option value="FEMALE">Female</option><option value="MALE">Male</option><option value="OTHER">Other</option>
+        </select></label>
+      </div>
+      <fieldset class="chips">
+        <legend>Working days</legend>
+        <div data-day-checks></div>
+      </fieldset>
+      <div class="grid-3">
+        <label>Starts at<input type="time" name="from" value="08:00" step="900" required></label>
+        <label>Finishes at<input type="time" name="to" value="20:00" step="900" required></label>
+        <label>Time zone<select name="timeZone">
+          <option>Asia/Kolkata</option><option>Asia/Dubai</option><option>Asia/Singapore</option>
+          <option>Europe/London</option><option>America/New_York</option>
+        </select></label>
+      </div>
+      <div id="onboard-error" class="form-error" role="alert" hidden></div>
+      <div class="dialog-foot">
+        <button type="button" class="btn btn-quiet" data-action="close-onboard">Cancel</button>
+        <button type="submit" class="btn btn-primary" value="submit">Onboard</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="signin.js"></script>
+  <script src="ops.js"></script>
+</body>
+</html>

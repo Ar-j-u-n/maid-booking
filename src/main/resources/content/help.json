@@ -1,0 +1,84 @@
+{
+  "topics": [
+    {
+      "id": "booking",
+      "title": "Booking and cancelling",
+      "questions": [
+        {
+          "question": "How do I cancel a visit?",
+          "answer": "Open it in My Bookings and tap Cancel visit. The refund is shown before you confirm, and the time is freed for someone else at once."
+        },
+        {
+          "question": "How much do I get back if I cancel?",
+          "answer": "It depends on how much notice you give, under the rules your booking was made with. The tip and any boost always come back in full."
+        },
+        {
+          "question": "What is the start code?",
+          "answer": "A four-digit code on your booking. Read it out when your professional arrives: the visit starts only with it."
+        },
+        {
+          "question": "Can I book the same time every week?",
+          "answer": "Yes. Pick a time in the cart, then choose how many weeks under Repeat weekly. Every visit is paid at checkout, and you can cancel any of them under the usual rules."
+        }
+      ]
+    },
+    {
+      "id": "problems",
+      "title": "Problems with a visit",
+      "questions": [
+        {
+          "question": "My professional didn't come",
+          "answer": "Once the arrival window has passed, open the booking and tap Report a problem, then Didn't arrive. You're refunded in full at once."
+        },
+        {
+          "question": "The work wasn't done, or wasn't what I booked",
+          "answer": "Report it from the booking within {reportHours} hours of the visit. If your professional left early or did other work, you're refunded in full at once."
+        },
+        {
+          "question": "I'm not happy with the work",
+          "answer": "Report it from the booking within {reportHours} hours of the visit. Our team looks at it within a day and offers a refund, Money credits or a repeat visit."
+        },
+        {
+          "question": "Something was damaged",
+          "answer": "Claim within {reportHours} hours of the visit, saying what was damaged and what it cost. Damage cover pays up to {damageCover} a booking into Money. It doesn't apply to bookings made with a coupon."
+        }
+      ]
+    },
+    {
+      "id": "refunds",
+      "title": "Payments and refunds",
+      "questions": [
+        {
+          "question": "When will my refund arrive?",
+          "answer": "A refund to Money is there at once. A refund to your UPI or card arrives within {refundDays} days. You can follow each one under Your refunds in Help."
+        },
+        {
+          "question": "Can I get a refund in Money instead?",
+          "answer": "Yes. When you cancel or report a problem, choose Money: it's there at once and you can use it on your next booking."
+        },
+        {
+          "question": "Are my payments real?",
+          "answer": "Not in this demo. UPI, card and Money payments are simulated and nothing is charged."
+        }
+      ]
+    },
+    {
+      "id": "account",
+      "title": "Money, the Pass and your account",
+      "questions": [
+        {
+          "question": "What is Money?",
+          "answer": "Your balance in the app. Add money for a bonus, get refunds there at once, and pay for visits with it."
+        },
+        {
+          "question": "How does the Pass work?",
+          "answer": "One price for a few short visits. Switch it on in the cart and the services are free; you pay only the fee. A cancelled visit gives its Pass visit back."
+        },
+        {
+          "question": "How do I change my address?",
+          "answer": "Open Profile, then Saved addresses. You can add, change or remove one there."
+        }
+      ]
+    }
+  ]
+}
