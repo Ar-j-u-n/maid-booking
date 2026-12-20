@@ -1,0 +1,86 @@
+# CI runs on: every pull request that isn't a draft (it starts when one is
+# marked ready for review, then on each push), every push to main, and when
+# run by hand (Actions → CI → Run workflow). A change to Markdown files only
+# runs nothing.
+#   Build and test   ./mvnw verify: the build and all the tests, the
+#                    PostgreSQL ones included, against a PostgreSQL 17
+#                    service this job starts (the database and login the
+#                    tests expect: maidbooking_test, maid/maid). Those tests
+#                    skip themselves when they can't reach a database, so a
+#                    skipped test fails the run here: a green run means they
+#                    ran. The job summary lists the counts.
+# One Linux job (the tests take under a minute on a laptop). Every run costs
+# Actions minutes: GitHub Free includes 2,000 Linux minutes a month for
+# private repositories, and public ones are free. No deployment: the server
+# isn't hosted anywhere yet.
+# Only GitHub's own actions run here.
+name: CI
+
+on:
+  pull_request:
+    # The default three, plus ready_for_review: a draft runs nothing (the
+    # job's draft check), and marking it ready starts the check.
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths-ignore: ['**.md']
+  push:
+    branches: [main]
+    paths-ignore: ['**.md']
+  workflow_dispatch:
+
+# A newer run on the same branch cancels the older one: only the latest
+# commit's result matters, and the older run's minutes are saved.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and test
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    # Stops a stuck job early instead of billing minutes.
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: maid
+          POSTGRES_PASSWORD: maid
+          POSTGRES_DB: maidbooking_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U maid -d maidbooking_test"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Build and test
+        env:
+          TEST_DB_URL: jdbc:postgresql://localhost:5432/maidbooking_test
+        run: ./mvnw --batch-mode --no-transfer-progress verify
+
+      - name: Test summary (no test may be skipped)
+        if: success() || failure()
+        run: |
+          {
+            echo "### Tests"
+            python3 scripts/ci-test-summary.py --no-skips 'target/surefire-reports/TEST-*.xml'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep the test reports
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports
+          path: target/surefire-reports/
+          retention-days: 7
+          if-no-files-found: ignore

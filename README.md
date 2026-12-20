@@ -139,6 +139,16 @@ HTTP, access rules, safe settings, two servers on one database, rate limits.
 The app side has a contract suite that runs the same scenarios against this server
 (`../maid-on-demand/scripts/contract-test.sh`).
 
+**CI** ([.github/workflows/ci.yml](.github/workflows/ci.yml), GitHub Actions) runs `./mvnw verify` on every pull
+request and every push to main, against a PostgreSQL 17 service it starts, so the PostgreSQL tests always run
+there: a skipped test fails the run. The run's summary page lists the counts. Dependabot opens pull requests for
+Maven and GitHub Actions updates ([.github/dependabot.yml](.github/dependabot.yml)). The same check on a laptop:
+
+```bash
+createdb -O maid maidbooking_test   # once
+./mvnw verify && python3 scripts/ci-test-summary.py --no-skips 'target/surefire-reports/TEST-*.xml'
+```
+
 ## Known limits
 
 - Payments, SMS codes and pushes are simulated; nothing reaches a bank, a phone network or Apple and Google.
