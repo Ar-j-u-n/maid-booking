@@ -1,0 +1,13 @@
+target/
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# Local logs and credentials (never committed)
+*.log
+.env
+.env.*
+*.p8
+*.p12
+*.jks
